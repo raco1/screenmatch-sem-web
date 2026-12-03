@@ -12,21 +12,21 @@ import java.util.Optional;
 public interface SerieRepository extends JpaRepository<Serie, Long> {
     Optional<Serie> findByTituloContainingIgnoreCase(String titulo);
 
-    List<Serie> findByAtoresContainingIgnoreCaseAndRatingGreaterThanEqual(String nomeAtor, Double rating);
+    List<Serie> findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(String nomeAtor, Double avaliacao);
 
-    List<Serie> findTop5ByOrderByRatingDesc();
+    List<Serie> findTop5ByOrderByAvaliacaoDesc();
 
     List<Serie> findByCategorias(Categoria categoria);
 
-    List<Serie> findByTotalTemporadasLessThanEqualAndRatingGreaterThanEqual(int totalTemporadas, double rating);
+    List<Serie> findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThanEqual(int totalTemporadas, double avaliacao);
 
-    @Query("SELECT s FROM Serie s WHERE s.totalTemporadas <= :totalTemporadas AND s.rating >= :rating")
-    List<Serie> seriesPorTemporadaERating(int totalTemporadas, double rating);
+    @Query("SELECT s FROM Serie s WHERE s.totalTemporadas <= :totalTemporadas AND s.avaliacao >= :avaliacao")
+    List<Serie> seriesPorTemporadaEAvaliacao(int totalTemporadas, double avaliacao);
 
     @Query("SELECT e FROM Serie s JOIN s.episodios e WHERE e.titulo ILIKE %:trechoEp%")
     List<Episode> episodiosPorTrecho(String trechoEp);
 
-    @Query("SELECT e FROM Serie s JOIN s.episodios e WHERE s = :serie ORDER BY e.rating DESC LIMIT 5")
+    @Query("SELECT e FROM Serie s JOIN s.episodios e WHERE s = :serie ORDER BY e.avaliacao DESC LIMIT 5")
     List<Episode> topEpisodiosPorSerie(Serie serie);
 
     @Query("SELECT e FROM Serie s JOIN s.episodios e WHERE s =:serie AND YEAR(e.dataLancamento) >= :anoLancamento")

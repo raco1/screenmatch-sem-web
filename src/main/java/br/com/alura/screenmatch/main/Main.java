@@ -63,7 +63,7 @@ public class Main {
                     getSerieByActors();
                     break;
                 case 6:
-                    getSerieByBestRating();
+                    getSerieByBestAvaliacao();
                     break;
                 case 7:
                     getSerieByCategoria();
@@ -92,7 +92,6 @@ public class Main {
     private void getSerie() {
         Dados dados = getDadosSerie();
         Serie serie = new Serie(dados);
-        //repository.deleteAll();
         repository.save(serie);
         System.out.println("\nSérie " + serie.getTitulo() + ": ");
         System.out.println(serie);
@@ -161,20 +160,20 @@ public class Main {
         System.out.println("Qual o nome para busca?");
         var nomeAtor = scanner.nextLine();
         System.out.println("Avaliações à partir de qual valor?");
-        var rating = scanner.nextDouble();
-        List<Serie> seriesEncontradas = repository.findByAtoresContainingIgnoreCaseAndRatingGreaterThanEqual(nomeAtor, rating);
+        var avaliacao = scanner.nextDouble();
+        List<Serie> seriesEncontradas = repository.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nomeAtor, avaliacao);
         if(!seriesEncontradas.isEmpty()){
-            System.out.println("Séries em que " + nomeAtor + " trabalhou com avaliação maior ou igual à " + rating + ":");
-            seriesEncontradas.forEach(s -> System.out.println(s.getTitulo() + ", availiação: " + s.getRating()));
+            System.out.println("Séries em que " + nomeAtor + " trabalhou com avaliação maior ou igual à " + avaliacao + ":");
+            seriesEncontradas.forEach(s -> System.out.println(s.getTitulo() + ", availiação: " + s.getAvaliacao()));
         } else {
-            System.out.println("Nenhuma série encontrada de " + nomeAtor + " com avaliação maior ou igual a " + rating + ".");
+            System.out.println("Nenhuma série encontrada de " + nomeAtor + " com avaliação maior ou igual a " + avaliacao + ".");
         }
     }
 
-    private void getSerieByBestRating(){
-        List<Serie> serieTopFive = repository.findTop5ByOrderByRatingDesc();
+    private void getSerieByBestAvaliacao(){
+        List<Serie> serieTopFive = repository.findTop5ByOrderByAvaliacaoDesc();
         System.out.println("As 5 melhores séries buscadas por você são: ");
-        serieTopFive.forEach(s -> System.out.println(s.getTitulo() + ", availiação: " + s.getRating()));
+        serieTopFive.forEach(s -> System.out.println(s.getTitulo() + ", availiação: " + s.getAvaliacao()));
     }
 
     private void getSerieByCategoria(){
@@ -191,12 +190,12 @@ public class Main {
         var totalTemporadas = scanner.nextInt();
         scanner.nextLine();
         System.out.println("Com avaliação a partir de que valor? ");
-        var rating = scanner.nextDouble();
+        var avaliacao = scanner.nextDouble();
         scanner.nextLine();
-        List<Serie> filtroSeries = repository.seriesPorTemporadaERating(totalTemporadas, rating);
+        List<Serie> filtroSeries = repository.seriesPorTemporadaEAvaliacao(totalTemporadas, avaliacao);
         System.out.println("*** Séries filtradas ***");
         filtroSeries.forEach(s ->
-                System.out.println(s.getTitulo() + "  - avaliação: " + s.getRating()));
+                System.out.println(s.getTitulo() + "  - avaliação: " + s.getAvaliacao()));
     }
 
     private void getEpisodioPorTrecho() {
@@ -217,12 +216,12 @@ public class Main {
             Serie serie = getSerie.get();
             List<Episode> topEpisodios = repository.topEpisodiosPorSerie(serie);
             topEpisodios.forEach(e -> System.out.printf(
-                    "Série: %s, Temporada %s, Episódio %s - %s, Rating: %s\n",
+                    "Série: %s, Temporada %s, Episódio %s - %s, Avaliaçao: %s\n",
                     e.getSerie().getTitulo(),
                     e.getTemporada(),
                     e.getNumeroEp(),
                     e.getTitulo(),
-                    e.getRating()));
+                    e.getAvaliacao()));
         }
     }
 

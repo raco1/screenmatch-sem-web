@@ -21,7 +21,7 @@ public class Serie {
 
     private String dataLancamento;
 
-    private Double rating;
+    private Double avaliacao;
 
     @Enumerated(EnumType.STRING)
     private Categoria categorias;
@@ -42,7 +42,7 @@ public class Serie {
         this.titulo = d.titulo();
         this.totalTemporadas = d.totalTemporadas();
         this.dataLancamento = d.dataLancamento();
-        this.rating = OptionalDouble.of(Double.valueOf(d.rating())).orElse(0);
+        this.avaliacao = OptionalDouble.of(Double.valueOf(d.avaliacao())).orElse(0);
         this.categorias = Categoria.fromStringOmdb(d.categorias().split(",")[0].trim());
         this.sinopse = ConsultaGemini.obterTraducao(d.sinopse()).trim();
         this.poster = d.poster();
@@ -86,12 +86,12 @@ public class Serie {
         this.dataLancamento = dataLancamento;
     }
 
-    public Double getRating() {
-        return rating;
+    public Double getAvaliacao() {
+        return avaliacao;
     }
 
-    public void setRating(Double rating) {
-        this.rating = rating;
+    public void setAvaliacao(Double avaliacao) {
+        this.avaliacao = avaliacao;
     }
 
     public Categoria getCategorias() {
@@ -132,7 +132,7 @@ public class Serie {
                 "Série: " + titulo + "\n" +
                 "Total de temporadas: " + totalTemporadas + "\n" +
                 "Data de lançamento: " + dataLancamento + "\n" +
-                "Rating: " + rating + "\n" +
+                "Rating: " + avaliacao + "\n" +
                 "Categorias: " + categorias + "\n" +
                 "Sinopse: " + sinopse + "\n" +
                 "Atores: " + atores + "\n" +

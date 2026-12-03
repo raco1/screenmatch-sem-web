@@ -1,9 +1,11 @@
 package br.com.alura.screenmatch.controller;
 
 import br.com.alura.screenmatch.dto.SerieDTO;
+import br.com.alura.screenmatch.model.Serie;
 import br.com.alura.screenmatch.service.SerieService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -29,5 +31,10 @@ public class SerieController {
     @GetMapping("/lancamentos")
     public List<SerieDTO> getTop5Realeses(){
         return service.getTop5Realeses();
+    }
+
+    @GetMapping("/{id}")
+    public SerieDTO getSerieById(@PathVariable Long id){
+        return service.getById(id);
     }
 }

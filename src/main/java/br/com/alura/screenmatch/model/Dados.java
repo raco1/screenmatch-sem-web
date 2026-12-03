@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 public record Dados(@JsonAlias("Title")String titulo,
                     @JsonAlias("totalSeasons") Integer totalTemporadas,
                     @JsonAlias("Released") String dataLancamento,
-                    @JsonAlias("imdbRating") String rating,
+                    @JsonAlias("imdbRating") String avaliacao,
                     @JsonAlias("Genre") String categorias,
                     @JsonAlias("Plot") String sinopse,
                     @JsonAlias("Poster") String poster,
@@ -20,7 +20,7 @@ public record Dados(@JsonAlias("Title")String titulo,
                 "Série: " + titulo + "\n" +
                 "Total de temporadas: " + totalTemporadas + "\n" +
                 "Data de lançamento: " + dataLancamento + "\n" +
-                "Rating: " + rating + "\n" +
+                "Rating: " + avaliacao + "\n" +
                 "Categorias: " + categorias + "\n" +
                 "Sinopse: " + sinopse + "\n" +
                 "Atores: " + atores + "\n" +

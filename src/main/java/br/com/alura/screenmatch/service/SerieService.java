@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -21,7 +22,7 @@ public class SerieService {
                         s.getTitulo(),
                         s.getTotal_temporadas(),
                         s.getDataLancamento(),
-                        s.getRating(),
+                        s.getAvaliacao(),
                         s.getCategorias(),
                         s.getSinopse(),
                         s.getPoster(),
@@ -34,10 +35,27 @@ public class SerieService {
     }
 
     public List<SerieDTO> getTop5Series() {
-        return converterDados(repository.findTop5ByOrderByRatingDesc());
+        return converterDados(repository.findTop5ByOrderByAvaliacaoDesc());
     }
 
     public List<SerieDTO> getTop5Realeses(){
         return converterDados(repository.findTop5ByOrderByDataLancamentoDesc());
+    }
+
+    public SerieDTO getById(Long id) {
+        Optional<Serie> serie = repository.findById(id);
+        if(serie.isPresent()){
+            Serie s = serie.get();
+            return new SerieDTO(s.getId(),
+                    s.getTitulo(),
+                    s.getTotal_temporadas(),
+                    s.getDataLancamento(),
+                    s.getAvaliacao(),
+                    s.getCategorias(),
+                    s.getSinopse(),
+                    s.getPoster(),
+                    s.getAtores());
+        }
+        return null;
     }
 }

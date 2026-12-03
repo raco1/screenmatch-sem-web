@@ -14,7 +14,7 @@ public class Episode {
     private String titulo;
     private String numeroEp;
     private String temporada;
-    private Double rating;
+    private Double avaliacao;
     private LocalDate dataLancamento;
 
     @ManyToOne
@@ -28,9 +28,9 @@ public class Episode {
         this.temporada = temporada;
 
         try {
-            this.rating = Double.valueOf(d.rating());
+            this.avaliacao = Double.valueOf(d.avaliacao());
         } catch (NumberFormatException ex) {
-            this.rating = 0.0;
+            this.avaliacao = 0.0;
         }
         try {
             this.dataLancamento = LocalDate.parse(d.dataLancamento());
@@ -51,16 +51,16 @@ public class Episode {
         this.temporada = temporada;
     }
 
-    public void setRating(Double rating) {
-        this.rating = rating;
+    public void setAvaliacao(Double avaliacao) {
+        this.avaliacao = avaliacao;
     }
 
     public void setDataLancamento(LocalDate dataLancamento) {
         this.dataLancamento = dataLancamento;
     }
 
-    public Double getRating() {
-        return rating;
+    public Double getAvaliacao() {
+        return avaliacao;
     }
 
     public String getTitulo() {
@@ -102,7 +102,7 @@ public class Episode {
                 "Data de lançamento: " + dataLancamento + "\n" +
                 "Episódio: " + numeroEp + "\n" +
                 "Temporada: " + temporada + "\n" +
-                "Rating: " + rating + "\n" +
+                "Rating: " + avaliacao + "\n" +
                 "-------------------------------------------" + "\n";
     }
 }

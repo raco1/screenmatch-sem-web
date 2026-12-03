@@ -8,7 +8,7 @@ public record EpisodeDetail(@JsonAlias("Title")String titulo,
                             @JsonAlias("Released") String dataLancamento,
                             @JsonAlias("Episode") String episodio,
                             @JsonAlias("Runtime") String duracao,
-                            @JsonAlias("imdbRating") String rating)
+                            @JsonAlias("imdbRating") String avaliacao)
 {
     @Override
     public String toString() {
@@ -17,7 +17,7 @@ public record EpisodeDetail(@JsonAlias("Title")String titulo,
                 "Data de lançamento: " + dataLancamento + "\n" +
                 "Episódio: " + episodio + "\n"+
                 "Duração: " + duracao + "\n" +
-                "Rating: " + rating + "\n" +
+                "Rating: " + avaliacao + "\n" +
                 "-------------------------------------------" + "\n";
     }
 }

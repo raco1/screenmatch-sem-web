@@ -1,6 +1,7 @@
 package br.com.alura.screenmatch.service;
 
 import br.com.alura.screenmatch.dto.SerieDTO;
+import br.com.alura.screenmatch.model.Serie;
 import br.com.alura.screenmatch.repository.SerieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,9 +15,8 @@ public class SerieService {
     @Autowired
     private SerieRepository repository;
 
-    public List<SerieDTO> getAllSeries(){
-        return repository.findAll()
-                .stream()
+    private List<SerieDTO> converterDados(List<Serie> series){
+        return series.stream()
                 .map(s -> new SerieDTO(s.getId(),
                         s.getTitulo(),
                         s.getTotal_temporadas(),
@@ -27,5 +27,13 @@ public class SerieService {
                         s.getPoster(),
                         s.getAtores()))
                 .collect(Collectors.toList());
+    }
+
+    public List<SerieDTO> getAllSeries(){
+        return converterDados(repository.findAll());
+    }
+
+    public List<SerieDTO> getTop5Series() {
+        return converterDados(repository.findTop5ByOrderByRatingDesc());
     }
 }

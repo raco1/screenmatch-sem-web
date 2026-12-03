@@ -15,7 +15,7 @@ public class Episode {
     private String numeroEp;
     private String temporada;
     private Double rating;
-    private LocalDate data_lancamento;
+    private LocalDate dataLancamento;
 
     @ManyToOne
     private Serie serie;
@@ -33,9 +33,9 @@ public class Episode {
             this.rating = 0.0;
         }
         try {
-            this.data_lancamento = LocalDate.parse(d.data_lancamento());
+            this.dataLancamento = LocalDate.parse(d.dataLancamento());
         } catch (DateTimeParseException ex) {
-            this.data_lancamento = null;
+            this.dataLancamento = null;
         }
     }
 
@@ -55,8 +55,8 @@ public class Episode {
         this.rating = rating;
     }
 
-    public void setData_lancamento(LocalDate data_lancamento) {
-        this.data_lancamento = data_lancamento;
+    public void setDataLancamento(LocalDate dataLancamento) {
+        this.dataLancamento = dataLancamento;
     }
 
     public Double getRating() {
@@ -75,8 +75,8 @@ public class Episode {
         return temporada;
     }
 
-    public LocalDate getData_lancamento() {
-        return data_lancamento;
+    public LocalDate getDataLancamento() {
+        return dataLancamento;
     }
 
     public Long getId() {
@@ -99,7 +99,7 @@ public class Episode {
     public String toString() {
         return "\n-------------------------------------------" + "\n" +
                 "Nome do Episódio: " + titulo + "\n" +
-                "Data de lançamento: " + data_lancamento + "\n" +
+                "Data de lançamento: " + dataLancamento + "\n" +
                 "Episódio: " + numeroEp + "\n" +
                 "Temporada: " + temporada + "\n" +
                 "Rating: " + rating + "\n" +

@@ -20,7 +20,7 @@ public class SerieService {
                 .map(s -> new SerieDTO(s.getId(),
                         s.getTitulo(),
                         s.getTotal_temporadas(),
-                        s.getData_lancamento(),
+                        s.getDataLancamento(),
                         s.getRating(),
                         s.getCategorias(),
                         s.getSinopse(),
@@ -35,5 +35,9 @@ public class SerieService {
 
     public List<SerieDTO> getTop5Series() {
         return converterDados(repository.findTop5ByOrderByRatingDesc());
+    }
+
+    public List<SerieDTO> getTop5Realeses(){
+        return converterDados(repository.findTop5ByOrderByDataLancamentoDesc());
     }
 }
